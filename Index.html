@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz cumpleaños Jossi 💖</title>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6f5, #dcd4ff, #c8e8ff);
+      height: 100%;
+      margin: 0;
+      padding: 30px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.1);
+    }
+
+    button {
+      background-color: #c7b4ff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #b39cff;
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    .texto-largo {
+      text-align: left;
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+
+    .foca {
+      width: 230px;
+      margin-top: 25px;
+      border-radius: 15px;
+    }
+
+    .frase-final {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 17px;
+      color: #444;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="card">
+    <h1>Feliz cumpleaños mi chiquillo hermoso 💖</h1>
+
+    <button id="botonSecreto">Ver mensaje especial 💌</button>
+
+    <div id="mensajeSecreto" class="oculto">
+      <p class="texto-largo">
+        Querido jossi,<br><br>
+
+        Hoy es un día muy especial, no solo porque es tu cumpleaños, sino porque me da la oportunidad de expresarte lo mucho que significas para mí. Eres más que un amigo, eres alguien que ha tocado mi corazón de una manera que no puedo explicar.<br><br>
+
+        Quiero que sepas que cada momento que pasamos juntos es un regalo para mí. Tu forma de ser, tu risa, tus locuras... todo me hace sentir viva. Eres una persona increíble, con un corazón enorme y una energía contagiosa.<br><br>
+
+        Me siento afortunada de tenerte en mi vida, y espero que podamos compartir muchos más momentos inolvidables juntos. Quiero que sepas que siempre estaré aquí para ti, para apoyarte, para escucharte y para hacerte reír.<br><br>
+
+        Hoy, en tu cumpleaños, quiero que te sientas especial, porque lo eres. Eres una persona única y valiosa, y mereces todo lo mejor del mundo (por eso llegué yo) MUAJAJJAJAJ.<br><br>
+
+        ¡Feliz cumpleaños atrasado mi jossi!<br><br>
+
+        Con todo mi cariño:<br>
+        Monsi
+      </p>
+    </div>
+
+    <div class="foca-contenedor oculto" id="foca">
+      <img 
+        src="https://i.pinimg.com/736x/25/aa/24/25aa24567226b900e7d4447537ef98e4.jpg" 
+        alt="foca con rosa" 
+        class="foca"
+      >
+    </div>
+
+    <p id="fraseFinal" class="oculto frase-final">
+      las cosas buenas tardan mucho en llegar por eso llegué 17 años después de que nacieras
+    </p>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    // Mostrar mensaje + confetti + foca + frase
+    document.getElementById("botonSecreto").addEventListener("click", () => {
+      document.getElementById("mensajeSecreto").style.display = "block";
+      lanzarConfetti();
+
+      setTimeout(() => {
+        document.getElementById("foca").style.display = "block";
+      }, 1200);
+
+      setTimeout(() => {
+        document.getElementById("fraseFinal").style.display = "block";
+      }, 2000);
+    });
+
+    // Confetti
+    function lanzarConfetti() {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let pieces = [];
+
+      for (let i = 0; i < 150; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: 8,
+          h: 8,
+          color: `hsl(${Math.random() * 360}, 80%, 70%)`,
+          speed: Math.random() * 3 + 2
+        });
+      }
+
+      function actualizar() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+          p.y += p.speed;
+          if (p.y > canvas.height) p.y = -10;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.w, p.h);
+        });
+
+        requestAnimationFrame(actualizar);
+      }
+
+      actualizar();
+    }
+  </script>
+
+</body>
+</html>
